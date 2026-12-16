@@ -110,93 +110,49 @@ https://templatemo.com/tm-560-astro-motion
           </li>
           <li data-page-no="2">
             <!-- Image Carousel -->
-            <div class="mx-auto position-relative gallery-container">
-              <div class="circle intro-circle-1"></div>
-              <div class="circle intro-circle-2"></div>
-              <div class="mx-auto tm-border-top gallery-slider">
-                <figure class="effect-julia item">
-                    <img src="img/gallery-img-01.jpg" alt="Image">
-                    <figcaption>
-                        <div>
-                            <p>Julia dances in the deep dark</p>
-                        </div>
-                        <a href="#">View more</a>
-                    </figcaption>
-                </figure>
-                <figure class="effect-julia item">
-                    <img src="img/gallery-img-02.jpg" alt="Image">
-                    <figcaption>
-                        <div>
-                            <p>Julia dances in the deep dark</p>
-                        </div>
-                        <a href="#">View more</a>
-                    </figcaption>
-                </figure>
-                <figure class="effect-julia item">
-                    <img src="img/gallery-img-03.jpg" alt="Image">
-                    <figcaption>
-                        <div>
-                            <p>Julia dances in the deep dark</p>
-                        </div>
-                        <a href="#">View more</a>
-                    </figcaption>
-                </figure>
-                <figure class="effect-julia item">
-                    <img src="img/gallery-img-04.jpg" alt="Image">
-                    <figcaption>
-                        <div>
-                            <p>Julia dances in the deep dark</p>
-                        </div>
-                        <a href="#">View more</a>
-                    </figcaption>
-                </figure>
-                <figure class="effect-julia item">
-                    <img src="img/gallery-img-05.jpg" alt="Image">
-                    <figcaption>
-                        <div>
-                            <p>Julia dances in the deep dark</p>
-                        </div>
-                        <a href="#">View more</a>
-                    </figcaption>
-                </figure>
-                <figure class="effect-julia item">
-                    <img src="img/gallery-img-06.jpg" alt="Image">
-                    <figcaption>
-                        <div>
-                            <p>Julia dances in the deep dark</p>
-                        </div>
-                        <a href="#">View more</a>
-                    </figcaption>
-                </figure>
-                <figure class="effect-julia item">
-                    <img src="img/gallery-img-07.jpg" alt="Image">
-                    <figcaption>
-                        <div>
-                            <p>Julia dances in the deep dark</p>
-                        </div>
-                        <a href="#">View more</a>
-                    </figcaption>
-                </figure>
-                <figure class="effect-julia item">
-                    <img src="img/gallery-img-08.jpg" alt="Image">
-                    <figcaption>
-                        <div>
-                            <p>Julia dances in the deep dark</p>
-                        </div>
-                        <a href="#">View more</a>
-                    </figcaption>
-                </figure>
-                <figure class="effect-julia item">
-                    <img src="img/gallery-img-09.jpg" alt="Image">
-                    <figcaption>
-                        <div>
-                            <p>Julia dances in the deep dark</p>
-                        </div>
-                        <a href="#">View more</a>
-                    </figcaption>
-                </figure>
-              </div>
+            <div class="gallery">
+              <figure>
+                <img src="img/photogrpahy/IMG_7152.jpg" alt="Description of image 1">
+                <figcaption>Greece, Corfu - 2026</figcaption>
+              </figure>
+              <figure>
+                <img src="img/photogrpahy/IMG_7029.jpg" alt="Description of image 2">
+                <figcaption>Description of image 2</figcaption>
+              </figure>
+              <figure>
+                <img src="img/photogrpahy/IMG_7059.jpg" alt="Description of image 3">
+                <figcaption>Description of image 3</figcaption>
+              </figure>
+              <figure>
+                <img src="img/photogrpahy/IMG_6816.jpg" alt="Description of image 4">
+                <figcaption>Description of image 4</figcaption>
+              </figure>
+              <figure>
+                <img src="img/photogrpahy/IMG_6773.jpg" alt="Description of image 4">
+                <figcaption>Description of image 4</figcaption>
+              </figure>
+              <figure>
+                <img src="img/photogrpahy/IMG_6768.jpg" alt="Description of image 4">
+                <figcaption>Description of image 4</figcaption>
+              </figure>
+              <figure>
+                <img src="img/photogrpahy/IMG_6757.jpg" alt="Description of image 4">
+                <figcaption>Description of image 4</figcaption>
+              </figure>
+              <figure>
+                <img src="img/photogrpahy/IMG_6734.jpg" alt="Description of image 4">
+                <figcaption>Description of image 4</figcaption>
+              </figure>
+              <figure>
+                <img src="img/photogrpahy/IMG_6954.jpg" alt="Description of image 4">
+                <figcaption>Description of image 4</figcaption>
+              </figure>
             </div>
+
+            <dialog id="image-viewer">
+              <button type="button" aria-label="Close viewer">×</button>
+              <img alt="">
+            </dialog>
           </li>
           <li data-page-no="3" class="px-3">
             <div class="position-relative page-width-1 page-right tm-border-top tm-border-bottom">
@@ -279,5 +235,22 @@ https://templatemo.com/tm-560-astro-motion
   <script src="js/bootstrap.min.js"></script>
   <script src="js/slick.js"></script>
   <script src="js/templatemo-script.js"></script>
+  <script>
+  const viewer = document.querySelector("#image-viewer");
+  const viewerImage = viewer.querySelector("img");
+
+  document.querySelectorAll(".gallery figure img").forEach(image => {
+    image.addEventListener("click", () => {
+      viewerImage.src = image.src;
+      viewerImage.alt = image.alt;
+      viewer.showModal();
+    });
+  });
+
+  viewer.querySelector("button").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", event => {
+    if (event.target === viewer) viewer.close();
+  });
+</script>
 </body>
 </html>

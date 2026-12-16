@@ -258,7 +258,7 @@ h2 {
 
 /* Gallery page */
 .gallery-container {
-    max-width: 1300px;
+    max-width: 2300px;
 }
 
 .slick-dots {
@@ -270,7 +270,7 @@ h2 {
 	float: left;
     overflow: hidden;
     margin: 0;
-    max-width: 240px;
+    max-width: 1000px;
     margin-left: 10px;
     margin-right: 10px;
 	height: auto;
@@ -352,6 +352,73 @@ h2 {
 /***** Julia *****/
 /*---------------*/
 
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 800px) {
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 450px) {
+  .gallery { grid-template-columns: 1fr; }
+}
+
+.gallery figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.gallery figure img {
+  display: block;
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+}
+
+.gallery figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 10px;
+  color: white;
+  background: rgb(0 0 0 / 65%);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.gallery figure:hover figcaption,
+.gallery figure:focus-within figcaption {
+  opacity: 1;
+}
+
+#image-viewer {
+  max-width: 95vw;
+  max-height: 95vh;
+  padding: 10px;
+  border: 0;
+  background: #111;
+}
+
+#image-viewer img {
+  display: block;
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+#image-viewer button {
+  display: block;
+  margin-left: auto;
+  font-size: 1.5rem;
+}
+
+
 figure.effect-julia {
 	background: #2f3238;
 }
@@ -361,6 +428,8 @@ figure.effect-julia img {
 	transition: opacity 1s, transform 1s;
 	-webkit-backface-visibility: hidden;
 	backface-visibility: hidden;
+    width: 1000px;
+    height: 1000px;
 }
 
 figure.effect-julia figcaption {
